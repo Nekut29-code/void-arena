@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Демонстрационные отзывы в портфолио-проекте VOID Arena." />
+  <title>Демонстрационные отзывы — VOID Arena</title>
+
+  <!-- Favicon (site logo) -->
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+
+  <script>
+    (function () {
+      try {
+        var host = location.hostname;
+        if (!/\.github\.io$/i.test(host)) return;
+        var parts = location.pathname.split("/").filter(Boolean);
+        if (!parts.length) return;
+        var repo = parts[0];
+        if (/\.[a-z0-9]+$/i.test(repo)) return;
+        var b = document.createElement("base");
+        b.href = "/" + repo + "/";
+        document.head.insertBefore(b, document.head.firstChild);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    /* ============================================
+       VOID Arena — Reviews (self-contained)
+       ============================================ */
+
+    :root {
+      --bg: #09090b;
+      --bg-elevated: #111827;
+      --violet: #8b5cf6;
+      --cyan: #06b6d4;
+      --white: #ffffff;
+      --white-dim: rgba(255, 255, 255, 0.55);
+      --white-muted: rgba(255, 255, 255, 0.28);
+      --glass: rgba(17, 24, 39, 0.55);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-border-hover: rgba(139, 92, 246, 0.45);
+      --header-h: 72px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+      --font-display: "Orbitron", system-ui, sans-serif;
+      --font-body: "Inter", system-ui, sans-serif;
+      --radius: 18px;
+      --star: #06b6d4;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: var(--violet) var(--bg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-weight: 700;
+      background: var(--bg);
+      color: var(--white);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    select {
+      font: inherit;
+      color: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ---------- Background ---------- */
+
+    .bg-root {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .bg-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 0%, rgba(139, 92, 246, 0.14), transparent 55%),
+        radial-gradient(ellipse 50% 40% at 85% 70%, rgba(6, 182, 212, 0.1), transparent 50%),
+        linear-gradient(180deg, rgba(9, 9, 11, 0.4) 0%, rgba(9, 9, 11, 0.75) 100%);
+    }
+
+    .bg-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.28;
+      will-change: transform, opacity;
+    }
+
+    .bg-glow--violet {
+      width: min(55vw, 560px);
+      height: min(55vw, 560px);
+      top: -8%;
+      left: 10%;
+      background: var(--violet);
+      animation: glow-drift 18s var(--ease-soft) infinite alternate;
+    }
+
+    .bg-glow--cyan {
+      width: min(45vw, 460px);
+      height: min(45vw, 460px);
+      bottom: 5%;
+      right: 5%;
+      background: var(--cyan);
+      animation: glow-drift 22s var(--ease-soft) infinite alternate-reverse;
+    }
+
+    @keyframes glow-drift {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.22; }
+      100% { transform: translate(36px, 24px) scale(1.12); opacity: 0.38; }
+    }
+
+    /* ---------- Header ---------- */
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+      padding: 0 clamp(1rem, 3vw, 2rem);
+      background: linear-gradient(180deg, rgba(9, 9, 11, 0.92), rgba(9, 9, 11, 0.72));
+      border-bottom: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+    }
+
+    .nav {
+      height: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nav__brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-shrink: 0;
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .nav__brand:hover {
+      transform: scale(1.03);
+    }
+
+    .nav__brand-logo {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      box-shadow:
+        0 0 0 1px rgba(6, 182, 212, 0.1) inset,
+        0 0 16px rgba(139, 92, 246, 0.45);
+      background: #05050a;
+      padding: 1px;
+    }
+
+    .nav__brand-text {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .nav__list {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.15rem;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+
+    .nav__link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.55rem 0.85rem;
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white-muted);
+      border-radius: 999px;
+      transition:
+        color 0.3s var(--ease-soft),
+        background 0.3s,
+        box-shadow 0.3s;
+    }
+
+    .nav__link::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0.25rem;
+      width: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--violet), var(--cyan));
+      transform: translateX(-50%);
+      transition: width 0.35s var(--ease-out);
+      box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+    }
+
+    .nav__link:hover {
+      color: var(--white-dim);
+    }
+
+    .nav__link.is-active {
+      color: var(--white);
+      background: rgba(139, 92, 246, 0.12);
+    }
+
+    .nav__link.is-active::after {
+      width: 40%;
+    }
+
+    .nav__status {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+      font-family: var(--font-display);
+      font-size: 0.55rem;
+      letter-spacing: 0.18em;
+      color: var(--white-muted);
+    }
+
+    .nav__status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+      animation: status-blink 2.4s ease-in-out infinite;
+    }
+
+    @keyframes status-blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: rgba(17, 24, 39, 0.8);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-left: auto;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform 0.3s var(--ease-out), opacity 0.3s;
+    }
+
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(6.5px) rotate(45deg);
+    }
+
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-6.5px) rotate(-45deg);
+    }
+
+    .nav-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      top: var(--header-h);
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .nav-overlay.is-visible {
+      display: block;
+      opacity: 1;
+    }
+
+    /* ---------- Main ---------- */
+
+    .main {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.5rem clamp(1.15rem, 3.5vw, 2rem) 4.5rem;
+    }
+
+    /* ---------- Hero ---------- */
+
+    .hero {
+      text-align: center;
+      margin-bottom: 2.75rem;
+    }
+
+    .hero__eyebrow {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      color: var(--cyan);
+      margin-bottom: 0.95rem;
+      text-shadow: 0 0 20px rgba(6, 182, 212, 0.45);
+    }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 4.5vw, 2.85rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      background: linear-gradient(
+        100deg,
+        #ffffff 0%,
+        rgba(255, 255, 255, 0.92) 28%,
+        var(--violet) 68%,
+        var(--cyan) 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 28px rgba(139, 92, 246, 0.28));
+    }
+
+    .hero__lead {
+      max-width: 36rem;
+      margin: 0 auto;
+      font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+      line-height: 1.7;
+      color: var(--white-dim);
+    }
+
+    /* ---------- Stats summary ---------- */
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .summary__card {
+      position: relative;
+      border-radius: var(--radius);
+      padding: 1.35rem 1.1rem;
+      text-align: center;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+        0 16px 40px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      transition:
+        border-color 0.35s,
+        box-shadow 0.35s,
+        transform 0.35s var(--ease-out);
+    }
+
+    .summary__card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(139, 92, 246, 0.14), transparent 65%);
+      pointer-events: none;
+    }
+
+    .summary__card:hover {
+      border-color: var(--glass-border-hover);
+      box-shadow:
+        0 0 0 1px rgba(139, 92, 246, 0.12) inset,
+        0 0 36px rgba(139, 92, 246, 0.18),
+        0 16px 40px rgba(0, 0, 0, 0.35);
+      transform: translateY(-3px);
+    }
+
+    .summary__value {
+      position: relative;
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.5vw, 2.45rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+      background: linear-gradient(180deg, var(--white) 0%, var(--violet) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .summary__card:nth-child(2) .summary__value {
+      background: linear-gradient(180deg, var(--white) 0%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .summary__card:nth-child(3) .summary__value {
+      background: linear-gradient(180deg, #fff 0%, var(--violet) 50%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .summary__label {
+      position: relative;
+      font-size: 0.82rem;
+      color: var(--white-dim);
+    }
+
+    /* ---------- Controls ---------- */
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white-muted);
+      border: 1px solid var(--glass-border);
+      background: rgba(17, 24, 39, 0.5);
+      transition:
+        color 0.25s,
+        border-color 0.25s,
+        background 0.25s,
+        box-shadow 0.25s,
+        transform 0.25s var(--ease-out);
+    }
+
+    .chip:hover {
+      color: var(--white-dim);
+      border-color: rgba(139, 92, 246, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .chip.is-active {
+      color: var(--white);
+      border-color: rgba(139, 92, 246, 0.6);
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(6, 182, 212, 0.12));
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.25);
+    }
+
+    .sort {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .sort__label {
+      font-family: var(--font-display);
+      font-size: 0.55rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white-muted);
+      white-space: nowrap;
+    }
+
+    .sort__select {
+      appearance: none;
+      -webkit-appearance: none;
+      min-width: 190px;
+      padding: 0.65rem 2.4rem 0.65rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background:
+        linear-gradient(45deg, transparent 50%, var(--cyan) 50%) calc(100% - 16px) calc(50% - 2px) / 6px 6px no-repeat,
+        linear-gradient(135deg, transparent 50%, var(--cyan) 50%) calc(100% - 11px) calc(50% - 2px) / 6px 6px no-repeat,
+        rgba(17, 24, 39, 0.75);
+      color: var(--white);
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .sort__select:hover,
+    .sort__select:focus {
+      outline: none;
+      border-color: rgba(6, 182, 212, 0.5);
+      box-shadow: 0 0 18px rgba(6, 182, 212, 0.15);
+    }
+
+    .sort__select option {
+      background: #111827;
+      color: var(--white);
+    }
+
+    .results-meta {
+      margin-bottom: 1.1rem;
+      font-size: 0.85rem;
+      color: var(--white-muted);
+    }
+
+    .results-meta strong {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* ---------- Reviews grid ---------- */
+
+    .reviews {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.15rem;
+      align-items: stretch;
+    }
+
+    .review {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      border-radius: var(--radius);
+      padding: 1.3rem 1.25rem 1.35rem;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+        0 16px 40px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      transform: translateY(22px);
+      animation: review-in 0.55s var(--ease-out) forwards;
+      transition:
+        transform 0.35s var(--ease-out),
+        border-color 0.35s,
+        box-shadow 0.35s;
+    }
+
+    .review:hover {
+      transform: translateY(-6px);
+      border-color: var(--glass-border-hover);
+      box-shadow:
+        0 0 0 1px rgba(139, 92, 246, 0.15) inset,
+        0 0 36px rgba(139, 92, 246, 0.18),
+        0 20px 44px rgba(0, 0, 0, 0.35);
+    }
+
+    @keyframes review-in {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .review__head {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .review__avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 2px solid rgba(139, 92, 246, 0.45);
+      box-shadow:
+        0 0 0 3px rgba(6, 182, 212, 0.08),
+        0 0 16px rgba(139, 92, 246, 0.25);
+      overflow: hidden;
+      background: #0f0f18;
+    }
+
+    .review__avatar svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .review__meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .review__name {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.2rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .review__date {
+      font-size: 0.78rem;
+      color: var(--white-muted);
+    }
+
+    .review__stars {
+      display: flex;
+      gap: 0.18rem;
+      color: var(--star);
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      text-shadow: 0 0 10px rgba(6, 182, 212, 0.45);
+      line-height: 1;
+    }
+
+    .review__stars .is-empty {
+      color: rgba(255, 255, 255, 0.18);
+      text-shadow: none;
+    }
+
+    .review__text {
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--white-dim);
+      flex: 1;
+    }
+
+    .review__tag {
+      align-self: flex-start;
+      margin-top: 0.15rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.52rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      color: var(--cyan);
+      background: rgba(6, 182, 212, 0.08);
+    }
+
+    .review__tag[data-tag="VIP"] {
+      border-color: rgba(139, 92, 246, 0.45);
+      color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.12);
+    }
+
+    .review__tag[data-tag="Bootcamp"] {
+      border-color: rgba(244, 114, 182, 0.4);
+      color: #f9a8d4;
+      background: rgba(244, 114, 182, 0.1);
+    }
+
+    .review__tag[data-tag="Console"] {
+      border-color: rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+      background: rgba(52, 211, 153, 0.1);
+    }
+
+    /* ---------- Empty state ---------- */
+
+    .empty {
+      display: none;
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      border-radius: var(--radius);
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+      background: rgba(17, 24, 39, 0.35);
+    }
+
+    .empty.is-visible {
+      display: block;
+    }
+
+    .empty__icon {
+      font-size: 1.6rem;
+      color: var(--violet);
+      margin-bottom: 0.75rem;
+      text-shadow: 0 0 18px rgba(139, 92, 246, 0.5);
+    }
+
+    .empty__title {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .empty__text {
+      color: var(--white-dim);
+      font-size: 0.92rem;
+    }
+
+    /* ---------- Footer ---------- */
+
+    .page-footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--glass-border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 0.85rem;
+      font-size: 0.78rem;
+      color: var(--white-muted);
+      text-align: center;
+    }
+
+    .page-footer a {
+      color: var(--cyan);
+      transition: color 0.25s, text-shadow 0.25s;
+    }
+
+    .page-footer a:hover {
+      color: var(--white);
+      text-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
+    }
+
+    /* ---------- Responsive ---------- */
+
+    @media (max-width: 900px) {
+      .nav__list {
+        position: fixed;
+        top: var(--header-h);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+        padding: 1rem;
+        background: rgba(9, 9, 11, 0.96);
+        border-bottom: 1px solid var(--glass-border);
+        backdrop-filter: blur(16px);
+        transform: translateY(-120%);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          transform 0.35s var(--ease-out),
+          opacity 0.3s;
+        z-index: 99;
+      }
+
+      .nav__list.is-open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav__link {
+        justify-content: flex-start;
+        padding: 0.95rem 1rem;
+        border-radius: 12px;
+        font-size: 0.72rem;
+      }
+
+      .nav__link.is-active::after {
+        display: none;
+      }
+
+      .nav__status {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --header-h: 64px;
+      }
+
+      .nav__brand-text {
+        font-size: 0.65rem;
+      }
+
+      .nav__brand-logo {
+        width: 36px;
+        height: 36px;
+      }
+
+      .summary {
+        grid-template-columns: 1fr;
+      }
+
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .sort {
+        justify-content: space-between;
+      }
+
+      .sort__select {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-root" aria-hidden="true">
+    <div class="bg-glow bg-glow--violet"></div>
+    <div class="bg-glow bg-glow--cyan"></div>
+    <div class="bg-overlay"></div>
+  </div>
+
+  <header class="header" id="header">
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a href="./index.html" class="nav__brand">
+        <img
+          src="./logo.png"
+          alt=""
+          class="nav__brand-logo"
+          width="42"
+          height="42"
+          decoding="async"
+        />
+        <span class="nav__brand-text">VOID Arena</span>
+      </a>
+
+      <ul class="nav__list" id="nav-list">
+        <li><a href="./index.html#hero" class="nav__link">Арена</a></li>
+        <li><a href="./index.html#stations" class="nav__link">Тарифы</a></li>
+        <li><a href="./index.html#stats" class="nav__link">Статистика</a></li>
+        <li><a href="./index.html#events" class="nav__link">События</a></li>
+        <li><a href="./reviews.html" class="nav__link is-active">Отзывы</a></li>
+        <li><a href="./index.html#contact" class="nav__link">Контакты</a></li>
+      </ul>
+
+      <div class="nav__status" aria-hidden="true">
+        <span class="nav__status-dot"></span>
+        <span>ОНЛАЙН</span>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-list">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section class="hero">
+      <span class="hero__eyebrow">ДЕМО-ОТЗЫВЫ</span>
+      <h1 class="hero__title">Примеры отзывов</h1>
+      <p class="hero__lead">
+        Все имена, оценки, даты и тексты на этой странице вымышлены и показаны
+        исключительно как часть дизайна портфолио-проекта.
+      </p>
+    </section>
+
+    <section class="summary" aria-label="Сводка отзывов">
+      <article class="summary__card">
+        <span class="summary__value">4.8</span>
+        <span class="summary__label">Средний рейтинг</span>
+      </article>
+      <article class="summary__card">
+        <span class="summary__value">312</span>
+        <span class="summary__label">Отзывов</span>
+      </article>
+      <article class="summary__card">
+        <span class="summary__value">96%</span>
+        <span class="summary__label">Рекомендуют арену</span>
+      </article>
+    </section>
+
+    <section class="controls" aria-label="Фильтры и сортировка">
+      <div class="filters" id="filters" role="group" aria-label="Фильтр отзывов">
+        <button type="button" class="chip is-active" data-filter="all">Все</button>
+        <button type="button" class="chip" data-filter="rating-5">★ 5</button>
+        <button type="button" class="chip" data-filter="rating-4plus">★ 4+</button>
+        <button type="button" class="chip" data-filter="Standard">Standard</button>
+        <button type="button" class="chip" data-filter="VIP">VIP</button>
+        <button type="button" class="chip" data-filter="Bootcamp">Bootcamp</button>
+        <button type="button" class="chip" data-filter="Console">Console</button>
+      </div>
+
+      <div class="sort">
+        <label class="sort__label" for="sort-select">Сортировка</label>
+        <select class="sort__select" id="sort-select">
+          <option value="newest">Сначала новые</option>
+          <option value="oldest">Сначала старые</option>
+          <option value="high">Высокий рейтинг</option>
+          <option value="low">Низкий рейтинг</option>
+        </select>
+      </div>
+    </section>
+
+    <p class="results-meta" id="results-meta" aria-live="polite"></p>
+
+    <section class="reviews" id="reviews" aria-label="Список отзывов">
+      <div class="empty" id="empty" role="status">
+        <div class="empty__icon" aria-hidden="true">◇</div>
+        <h2 class="empty__title">Отзывов не найдено</h2>
+        <p class="empty__text">Попробуйте другой фильтр или сбросьте выбор на «Все».</p>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>VOID Arena · Демонстрационный проект</span>
+      <span>·</span>
+      <a href="./index.html">Вернуться на главную</a>
+      <span>·</span>
+      <a href="./privacy.html">Политика конфиденциальности</a>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ---------- Mobile nav (same as main site) ---------- */
+      const nav = document.getElementById("nav");
+      const navList = document.getElementById("nav-list");
+      const navToggle = document.getElementById("nav-toggle");
+      let overlay = document.querySelector(".nav-overlay");
+      if (!overlay) {
+        overlay = document.createElement("div");
+        overlay.className = "nav-overlay";
+        overlay.setAttribute("aria-hidden", "true");
+        document.body.appendChild(overlay);
+      }
+
+      function setNavOpen(open) {
+        navList?.classList.toggle("is-open", open);
+        nav?.classList.toggle("is-open", open);
+        navToggle?.setAttribute("aria-expanded", String(open));
+        overlay.classList.toggle("is-visible", open);
+        overlay.setAttribute("aria-hidden", String(!open));
+        document.body.style.overflow = open ? "hidden" : "";
+      }
+
+      navToggle?.addEventListener("click", () => {
+        setNavOpen(!navList?.classList.contains("is-open"));
+      });
+      overlay.addEventListener("click", () => setNavOpen(false));
+      navList?.querySelectorAll(".nav__link").forEach((link) => {
+        link.addEventListener("click", () => {
+          if (window.innerWidth <= 900) setNavOpen(false);
+        });
+      });
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 900) setNavOpen(false);
+      });
+
+      /** Minimal flat/cartoon avatar (Notion/Slack style) */
+      function avatarSvg(seed) {
+        const palettes = [
+          { bg: "#2a1a4a", skin: "#c4b5fd", accent: "#8b5cf6", hair: "#1e1035" },
+          { bg: "#0f2a32", skin: "#67e8f9", accent: "#06b6d4", hair: "#083344" },
+          { bg: "#1f1635", skin: "#ddd6fe", accent: "#a78bfa", hair: "#312e81" },
+          { bg: "#12261f", skin: "#6ee7b7", accent: "#34d399", hair: "#064e3b" },
+          { bg: "#2a1830", skin: "#f9a8d4", accent: "#f472b6", hair: "#500724" },
+          { bg: "#1a2038", skin: "#93c5fd", accent: "#60a5fa", hair: "#1e3a5f" },
+          { bg: "#241a14", skin: "#fdba74", accent: "#fb923c", hair: "#431407" },
+          { bg: "#1c1c2e", skin: "#e2e8f0", accent: "#94a3b8", hair: "#0f172a" },
+          { bg: "#201628", skin: "#e9d5ff", accent: "#c084fc", hair: "#3b0764" },
+          { bg: "#0f2430", skin: "#a5f3fc", accent: "#22d3ee", hair: "#164e63" },
+          { bg: "#261820", skin: "#fecdd3", accent: "#fb7185", hair: "#4c0519" },
+          { bg: "#18221a", skin: "#bbf7d0", accent: "#4ade80", hair: "#14532d" },
+        ];
+        const p = palettes[seed % palettes.length];
+        const styles = seed % 4;
+        let face = "";
+
+        if (styles === 0) {
+          // classic head + shoulders
+          face = `
+            <circle cx="50" cy="42" r="18" fill="${p.skin}"/>
+            <ellipse cx="50" cy="88" rx="28" ry="22" fill="${p.accent}"/>
+            <path d="M32 38c2-14 12-20 18-20s16 6 18 20c-4-6-10-9-18-9s-14 3-18 9z" fill="${p.hair}"/>
+            <circle cx="43" cy="42" r="2.2" fill="#0f0f18"/>
+            <circle cx="57" cy="42" r="2.2" fill="#0f0f18"/>
+            <path d="M45 50c2.5 3 7.5 3 10 0" fill="none" stroke="#0f0f18" stroke-width="1.6" stroke-linecap="round"/>
+          `;
+        } else if (styles === 1) {
+          // geometric soft face
+          face = `
+            <rect x="30" y="28" width="40" height="36" rx="14" fill="${p.skin}"/>
+            <ellipse cx="50" cy="90" rx="26" ry="20" fill="${p.accent}"/>
+            <rect x="34" y="24" width="32" height="12" rx="6" fill="${p.hair}"/>
+            <rect x="40" y="40" width="5" height="5" rx="2" fill="#0f0f18"/>
+            <rect x="55" y="40" width="5" height="5" rx="2" fill="#0f0f18"/>
+            <rect x="44" y="52" width="12" height="3" rx="1.5" fill="#0f0f18" opacity="0.55"/>
+          `;
+        } else if (styles === 2) {
+          // hoodie silhouette
+          face = `
+            <circle cx="50" cy="44" r="17" fill="${p.skin}"/>
+            <path d="M22 96c4-22 16-32 28-32s24 10 28 32" fill="${p.accent}"/>
+            <path d="M28 40c0-16 10-26 22-26s22 10 22 26c-6-8-14-12-22-12s-16 4-22 12z" fill="${p.hair}"/>
+            <circle cx="43" cy="44" r="2" fill="#0f0f18"/>
+            <circle cx="57" cy="44" r="2" fill="#0f0f18"/>
+            <path d="M46 52c1.5 2 6.5 2 8 0" fill="none" stroke="#0f0f18" stroke-width="1.5" stroke-linecap="round"/>
+          `;
+        } else {
+          // abstract blob character
+          face = `
+            <ellipse cx="50" cy="46" rx="20" ry="22" fill="${p.skin}"/>
+            <ellipse cx="50" cy="90" rx="30" ry="20" fill="${p.accent}"/>
+            <ellipse cx="50" cy="30" rx="18" ry="10" fill="${p.hair}"/>
+            <circle cx="42" cy="46" r="2.4" fill="#0f0f18"/>
+            <circle cx="58" cy="46" r="2.4" fill="#0f0f18"/>
+            <circle cx="50" cy="56" r="2" fill="#0f0f18" opacity="0.45"/>
+          `;
+        }
+
+        return `
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="100" height="100" fill="${p.bg}"/>
+            ${face}
+          </svg>
+        `;
+      }
+
+      function starsHtml(rating) {
+        let html = "";
+        for (let i = 1; i <= 5; i++) {
+          html += `<span class="${i <= rating ? "" : "is-empty"}" aria-hidden="true">★</span>`;
+        }
+        return html;
+      }
+
+      function formatDate(iso) {
+        const d = new Date(iso + "T12:00:00");
+        return d.toLocaleDateString("ru-RU", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        });
+      }
+
+      const reviews = [
+        {
+          id: 1,
+          name: "Артём К.",
+          date: "2026-06-28",
+          rating: 5,
+          tag: "VIP",
+          text: "Брал VIP на вечер с друзьями — OLED, тишина кабины и напитки в подарок. Чувствуется премиум, а не обычный зал. Вернёмся на рейты в CS2.",
+        },
+        {
+          id: 2,
+          name: "Марина С.",
+          date: "2026-06-14",
+          rating: 5,
+          tag: "Standard",
+          text: "Первый раз в VOID Arena. Standard удивил: 165 Гц, удобные кресла, всё работает из коробки. Админы быстро помогли с аккаунтом Steam.",
+        },
+        {
+          id: 3,
+          name: "Игорь В.",
+          date: "2026-05-30",
+          rating: 4,
+          tag: "Bootcamp",
+          text: "Bootcamp идеален для тим-тренировок: два монитора, VOD-станция, отдельная комната. Единственный минус — в пиковые часы нужно бронировать заранее.",
+        },
+        {
+          id: 4,
+          name: "Даша Л.",
+          date: "2026-05-18",
+          rating: 5,
+          tag: "Console",
+          text: "Console VIP — лучший вечер за месяц. OLED 65″, soft-свет и удобные диваны. Играли в EA FC и Forza, никто не мешал.",
+        },
+        {
+          id: 5,
+          name: "Кирилл П.",
+          date: "2026-04-29",
+          rating: 4,
+          tag: "Standard",
+          text: "Хорошее железо и стабильный пинг. Хотелось бы чуть больше розеток у стола и побольше снеков на баре — но в целом арена оправдывает название.",
+        },
+        {
+          id: 6,
+          name: "Алина М.",
+          date: "2026-04-11",
+          rating: 5,
+          tag: "VIP",
+          text: "Приватная кабина, 240 Гц OLED и приоритетная очередь — то, чего не хватало в других клубах. Атмосфера «дорого и по делу».",
+        },
+        {
+          id: 7,
+          name: "Сергей Н.",
+          date: "2026-03-27",
+          rating: 5,
+          tag: "Bootcamp",
+          text: "Готовились к LAN: звук, сеть и периферия на уровне. Коуч-режим и разбор демо без лагов. Команда в восторге.",
+        },
+        {
+          id: 8,
+          name: "Полина Р.",
+          date: "2026-03-09",
+          rating: 4,
+          tag: "Console",
+          text: "Базовый Console — уютно и без лишнего шума. Игр много, геймпады заряженные. Минус: иногда ждёшь свободный слот по выходным.",
+        },
+        {
+          id: 9,
+          name: "Максим Т.",
+          date: "2026-02-21",
+          rating: 5,
+          tag: "Standard",
+          text: "Прихожу после работы: 24/7 — реально работает. RTX 4070 тянет всё, что нужно. Персонал вежливый, интерьер в киберпанк-стиле топ.",
+        },
+        {
+          id: 10,
+          name: "Елена Ф.",
+          date: "2026-02-05",
+          rating: 5,
+          tag: "VIP",
+          text: "День рождения отмечали в VIP — никаких чужих глаз, свет под настроение, быстрый отклик админа. Фотозоны и вайб как у топовых брендов.",
+        },
+        {
+          id: 11,
+          name: "Никита Д.",
+          date: "2026-01-19",
+          rating: 4,
+          tag: "Bootcamp",
+          text: "Железо огонь, i9 + 4090 — без компромиссов. Хотелось бы чуть больше времени на бесплатный разбор VOD в пакете, но это придирки.",
+        },
+        {
+          id: 12,
+          name: "Ольга Ч.",
+          date: "2026-01-08",
+          rating: 5,
+          tag: "Console",
+          text: "Console Elite — отдельный вход, караоке по запросу и киношный звук. Идеально для компании, которая хочет не только «поиграть», но и потусить.",
+        },
+      ];
+
+      const grid = document.getElementById("reviews");
+      const empty = document.getElementById("empty");
+      const resultsMeta = document.getElementById("results-meta");
+      const sortSelect = document.getElementById("sort-select");
+      const filterButtons = Array.from(document.querySelectorAll(".chip[data-filter]"));
+
+      let activeFilter = "all";
+      let activeSort = "newest";
+
+      function matchesFilter(review) {
+        if (activeFilter === "all") return true;
+        if (activeFilter === "rating-5") return review.rating === 5;
+        if (activeFilter === "rating-4plus") return review.rating >= 4;
+        return review.tag === activeFilter;
+      }
+
+      function sortReviews(list) {
+        const sorted = list.slice();
+        switch (activeSort) {
+          case "oldest":
+            sorted.sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
+            break;
+          case "high":
+            sorted.sort((a, b) => b.rating - a.rating || b.date.localeCompare(a.date));
+            break;
+          case "low":
+            sorted.sort((a, b) => a.rating - b.rating || b.date.localeCompare(a.date));
+            break;
+          case "newest":
+          default:
+            sorted.sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+            break;
+        }
+        return sorted;
+      }
+
+      function createCard(review, index) {
+        const article = document.createElement("article");
+        article.className = "review";
+        article.style.animationDelay = `${Math.min(index, 10) * 0.05}s`;
+        article.dataset.rating = String(review.rating);
+        article.dataset.tag = review.tag;
+        article.innerHTML = `
+          <div class="review__head">
+            <div class="review__avatar">${avatarSvg(review.id - 1)}</div>
+            <div class="review__meta">
+              <h3 class="review__name">${review.name}</h3>
+              <time class="review__date" datetime="${review.date}">${formatDate(review.date)}</time>
+            </div>
+          </div>
+          <div class="review__stars" aria-label="Оценка ${review.rating} из 5">
+            ${starsHtml(review.rating)}
+          </div>
+          <p class="review__text">${review.text}</p>
+          <span class="review__tag" data-tag="${review.tag}">${review.tag}</span>
+        `;
+        return article;
+      }
+
+      function render() {
+        const filtered = sortReviews(reviews.filter(matchesFilter));
+
+        // Keep empty node, clear cards
+        Array.from(grid.querySelectorAll(".review")).forEach((el) => el.remove());
+
+        if (filtered.length === 0) {
+          empty.classList.add("is-visible");
+          resultsMeta.textContent = "Показано: 0 отзывов";
+          return;
+        }
+
+        empty.classList.remove("is-visible");
+        resultsMeta.innerHTML = `Показано: <strong>${filtered.length}</strong> из ${reviews.length}`;
+
+        const frag = document.createDocumentFragment();
+        filtered.forEach((review, i) => {
+          frag.appendChild(createCard(review, i));
+        });
+        grid.appendChild(frag);
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.dataset.filter;
+          filterButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+          render();
+        });
+      });
+
+      sortSelect.addEventListener("change", () => {
+        activeSort = sortSelect.value;
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

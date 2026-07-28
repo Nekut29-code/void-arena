@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="VOID Arena — премиальный игровой клуб. Основан в 2025." />
+  <title>VOID Arena — Премиальный игровой клуб</title>
+
+  <!-- Favicon (site logo) -->
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+
+  <!--
+    GitHub Pages (project site): images break without repo base path.
+    Example: https://user.github.io/VOID-Arena/  → base = /VOID-Arena/
+    Local / Vercel / custom domain at root: no base tag.
+  -->
+  <script>
+    (function () {
+      try {
+        var host = location.hostname;
+        if (!/\.github\.io$/i.test(host)) return;
+        var parts = location.pathname.split("/").filter(Boolean);
+        if (!parts.length) return;
+        var repo = parts[0];
+        if (/\.[a-z0-9]+$/i.test(repo)) return;
+        var b = document.createElement("base");
+        b.href = "/" + repo + "/";
+        document.head.insertBefore(b, document.head.firstChild);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!--
+    ФОН: MagicRings (React Bits → vanilla Three.js)
+    Фон MagicRings на всех экранах, включая статистику.
+    Управление: magic-rings.js + script.js
+  -->
+  <div class="bg-root" id="bg-root" aria-hidden="true">
+    <div class="magic-rings" id="magic-rings"></div>
+    <div class="bg-overlay"></div>
+    <div class="bg-glow bg-glow--violet"></div>
+    <div class="bg-glow bg-glow--cyan"></div>
+    <div class="bg-pulse"></div>
+  </div>
+
+  <!-- Горизонтальная навигация сверху -->
+  <header class="header" id="header">
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a href="#hero" class="nav__brand">
+        <img
+          src="./logo.png"
+          alt=""
+          class="nav__brand-logo"
+          width="40"
+          height="40"
+          decoding="async"
+        />
+        <span class="nav__brand-text">VOID Arena</span>
+      </a>
+
+      <ul class="nav__list" id="nav-list">
+        <li><a href="#hero" class="nav__link is-active" data-section="hero">Арена</a></li>
+        <li><a href="#stations" class="nav__link" data-section="stations">Тарифы</a></li>
+        <li><a href="#events" class="nav__link" data-section="events">События</a></li>
+        <li><a href="./reviews.html" class="nav__link">Отзывы</a></li>
+        <li><a href="#contact" class="nav__link" data-section="contact">Контакты</a></li>
+      </ul>
+
+      <div class="nav__status" aria-hidden="true">
+        <span class="nav__status-dot"></span>
+        <span>ОНЛАЙН</span>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-list">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="main" id="main">
+    <!-- ========== HERO ========== -->
+    <section class="screen screen--hero" id="hero" data-section="hero">
+      <!-- Soft ambient particles (hero only) -->
+      <div class="hero__fx" aria-hidden="true">
+        <div class="hero__glow hero__glow--core"></div>
+        <div class="hero__glow hero__glow--violet"></div>
+        <div class="hero__glow hero__glow--cyan"></div>
+        <div class="hero__particles">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="hero__grid"></div>
+      </div>
+
+      <div class="hero__layout">
+        <div class="hero__content">
+          <div class="hero__brand" data-reveal>
+            <div class="hero__logo-wrap">
+              <span class="hero__logo-ring" aria-hidden="true"></span>
+              <img
+                src="./logo.png"
+                alt="VOID Arena"
+                class="hero__logo"
+                width="280"
+                height="280"
+                decoding="async"
+                fetchpriority="high"
+              />
+            </div>
+          </div>
+
+          <h1 class="hero__title" data-reveal>VOID Arena</h1>
+
+          <p class="hero__subtitle" data-reveal>
+            Премиальный компьютерный клуб нового поколения
+          </p>
+
+          <p class="hero__desc" data-reveal>
+            Погрузитесь в мир современного гейминга с мощными игровыми компьютерами,
+            высокоскоростным интернетом, профессиональной игровой периферией,
+            киберспортивными турнирами и комфортной атмосферой. Независимо от того,
+            пришли ли вы побеждать в рейтинговых матчах или отдыхать с друзьями,
+            VOID Arena подарит максимальное удовольствие от игры.
+          </p>
+
+          <div class="hero__actions" data-reveal>
+            <a href="#contact" class="hero__btn hero__btn--primary">
+              <span class="hero__btn-glow" aria-hidden="true"></span>
+              <span class="hero__btn-text">Посмотреть демо</span>
+            </a>
+            <a href="#stations" class="hero__btn hero__btn--ghost">
+              <span class="hero__btn-text">Смотреть тарифы</span>
+            </a>
+          </div>
+          <p class="demo-notice" data-reveal>
+            Демонстрационный проект для портфолио. VOID Arena не является действующим клубом:
+            тарифы, адрес, статистика, события и отзывы приведены только как примеры.
+          </p>
+        </div>
+
+        <!-- Stats (moved from #stats section) -->
+        <aside class="hero-stats stats" id="stats" data-reveal aria-label="Статистика арены">
+          <header class="hero-stats__header">
+            <span class="section-eyebrow">DEMO DATA</span>
+            <h2 class="hero-stats__title">Арена в цифрах</h2>
+            <p class="hero-stats__lead">
+              Рост комьюнити, турнирная активность и круглосуточный онлайн —
+              показатели VOID Arena в реальном времени.
+            </p>
+          </header>
+
+          <div class="hero-stats__body">
+            <figure class="stats__visual glass">
+              <img
+                class="stats__photo"
+                src="./%D0%90%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%B0%D1%80%D0%B5%D0%BD%D1%8B.jpg"
+                alt="Аналитическая панель VOID Arena — график роста активности"
+                width="960"
+                height="540"
+                loading="eager"
+                decoding="async"
+              />
+              <div class="stats__visual-fade" aria-hidden="true"></div>
+
+              <div class="stats__chart-panel">
+                <div class="stats__chart-head">
+                  <span class="stats__chart-title">Активность арены</span>
+                  <span class="stats__chart-badge">
+                    <span class="stats__chart-dot"></span>
+                    LIVE
+                  </span>
+                </div>
+                <p class="stats__chart-sub">Игроки · турниры · онлайн-сессии · 2025</p>
+
+                <svg
+                  class="stats__chart"
+                  viewBox="0 0 560 200"
+                  role="img"
+                  aria-label="График роста: 1200, 2100, 3200, 4100, 5000+ игроков"
+                >
+                  <defs>
+                    <linearGradient id="statsArea" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.45" />
+                      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.02" />
+                    </linearGradient>
+                    <linearGradient id="statsLine" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#8B5CF6" />
+                      <stop offset="100%" stop-color="#06B6D4" />
+                    </linearGradient>
+                    <filter id="statsGlow" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="2.5" result="b" />
+                      <feMerge>
+                        <feMergeNode in="b" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <g class="stats__grid" stroke="rgba(255,255,255,0.08)" stroke-width="1">
+                    <line x1="40" y1="30" x2="540" y2="30" />
+                    <line x1="40" y1="75" x2="540" y2="75" />
+                    <line x1="40" y1="120" x2="540" y2="120" />
+                    <line x1="40" y1="165" x2="540" y2="165" />
+                  </g>
+
+                  <path
+                    class="stats__area"
+                    d="M40,150 C120,140 160,125 200,110 S320,70 360,55 S480,40 540,28 L540,165 L40,165 Z"
+                    fill="url(#statsArea)"
+                  />
+                  <path
+                    class="stats__line"
+                    d="M40,150 C120,140 160,125 200,110 S320,70 360,55 S480,40 540,28"
+                    fill="none"
+                    stroke="url(#statsLine)"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    filter="url(#statsGlow)"
+                  />
+
+                  <g class="stats__points" fill="#06B6D4">
+                    <circle cx="40" cy="150" r="4" />
+                    <circle cx="200" cy="110" r="4" />
+                    <circle cx="360" cy="55" r="4" />
+                    <circle cx="540" cy="28" r="5" fill="#8B5CF6" />
+                  </g>
+
+                  <g class="stats__axis" fill="rgba(255,255,255,0.4)" font-size="11" font-family="Inter, system-ui, sans-serif">
+                    <text x="40" y="188" text-anchor="middle">Q1</text>
+                    <text x="200" y="188" text-anchor="middle">Q2</text>
+                    <text x="360" y="188" text-anchor="middle">Q3</text>
+                    <text x="540" y="188" text-anchor="middle">Сейчас</text>
+                  </g>
+                </svg>
+
+                <div class="stats__chart-legend">
+                  <span><i class="stats__swatch stats__swatch--violet"></i> Игроки</span>
+                  <span><i class="stats__swatch stats__swatch--cyan"></i> Рост +320%</span>
+                </div>
+              </div>
+            </figure>
+
+            <div class="stats__metrics" role="list">
+              <article class="stat-card glass" role="listitem">
+                <span class="stat-card__icon" aria-hidden="true">◉</span>
+                <span class="stat-card__number" data-count="5000" data-suffix="+">0</span>
+                <span class="stat-card__label">Игроков в комьюнити</span>
+                <span class="stat-card__hint">Активные аккаунты арены</span>
+              </article>
+              <article class="stat-card glass" role="listitem">
+                <span class="stat-card__icon" aria-hidden="true">▣</span>
+                <span class="stat-card__number" data-count="50" data-suffix="+">0</span>
+                <span class="stat-card__label">Турниров проведено</span>
+                <span class="stat-card__hint">LAN и online-серии</span>
+              </article>
+              <article class="stat-card glass" role="listitem">
+                <span class="stat-card__icon" aria-hidden="true">◐</span>
+                <span class="stat-card__number" data-count="24" data-suffix="/7">0</span>
+                <span class="stat-card__label">Режим работы</span>
+                <span class="stat-card__hint">Без выходных, всегда online</span>
+              </article>
+              <article class="stat-card glass" role="listitem">
+                <span class="stat-card__icon" aria-hidden="true">◆</span>
+                <span class="stat-card__number" data-count="1" data-suffix="">0</span>
+                <span class="stat-card__label">Премиальная арена</span>
+                <span class="stat-card__hint">Единый флагманский зал</span>
+              </article>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========== ТАРИФЫ / СТАНЦИИ ========== -->
+    <section class="screen screen--stations" id="stations" data-section="stations">
+      <div class="section-inner">
+        <header class="section-header" data-reveal>
+          <span class="section-eyebrow">ВЫБОР ЗОНЫ</span>
+          <h2 class="section-title">Выбери свой тариф</h2>
+        </header>
+
+        <div class="stations" role="list">
+          <!-- STANDARD -->
+          <article class="station glass" data-station="standard" role="listitem" tabindex="0">
+            <div class="station__media">
+              <img
+                src="./STANDARD.jpg"
+                alt="Зона Standard — открытый зал с игровыми ПК"
+                class="station__img"
+                width="640"
+                height="360"
+                loading="eager"
+                decoding="async"
+              />
+              <div class="station__media-fade"></div>
+              <span class="station__zone">Открытый зал</span>
+            </div>
+            <div class="station__body">
+              <div class="station__index">01</div>
+              <h3 class="station__name">STANDARD</h3>
+              <p class="station__tag">Базовая боевая станция</p>
+              <div class="station__specs">
+                <div class="spec"><span class="spec__key">Видеокарта</span><span class="spec__val">RTX 4070</span></div>
+                <div class="spec"><span class="spec__key">Процессор</span><span class="spec__val">Ryzen 7 7700</span></div>
+                <div class="spec"><span class="spec__key">Память</span><span class="spec__val">32 ГБ DDR5</span></div>
+                <div class="spec"><span class="spec__key">Монитор</span><span class="spec__val">27″ 165 Гц</span></div>
+                <ul class="station__perks">
+                  <li>Full HD для соревнований</li>
+                  <li>Механическая клавиатура</li>
+                  <li>Доступ в открытые зоны</li>
+                </ul>
+              </div>
+              <span class="station__cta">ПОДРОБНЕЕ</span>
+            </div>
+          </article>
+
+          <!-- VIP -->
+          <article class="station glass station--featured" data-station="vip" role="listitem" tabindex="0">
+            <div class="station__media">
+              <img
+                src="./VIP.jpg"
+                alt="Зона VIP — приватная кабина премиум-класса"
+                class="station__img"
+                width="640"
+                height="360"
+                loading="eager"
+                decoding="async"
+              />
+              <div class="station__media-fade"></div>
+              <span class="station__badge">РЕКОМЕНДУЕМ</span>
+              <span class="station__zone">VIP-кабина</span>
+            </div>
+            <div class="station__body">
+              <div class="station__index">02</div>
+              <h3 class="station__name">VIP</h3>
+              <p class="station__tag">Элитная производительность</p>
+              <div class="station__specs">
+                <div class="spec"><span class="spec__key">Видеокарта</span><span class="spec__val">RTX 4080 SUPER</span></div>
+                <div class="spec"><span class="spec__key">Процессор</span><span class="spec__val">Ryzen 9 7900X</span></div>
+                <div class="spec"><span class="spec__key">Память</span><span class="spec__val">64 ГБ DDR5</span></div>
+                <div class="spec"><span class="spec__key">Монитор</span><span class="spec__val">32″ 240 Гц OLED</span></div>
+                <ul class="station__perks">
+                  <li>Приватная кабина + звук</li>
+                  <li>Приоритетная очередь</li>
+                  <li>Напитки в подарок</li>
+                </ul>
+              </div>
+              <span class="station__cta">ПОДРОБНЕЕ</span>
+            </div>
+          </article>
+
+          <!-- BOOTCAMP -->
+          <article class="station glass" data-station="bootcamp" role="listitem" tabindex="0">
+            <div class="station__media">
+              <img
+                src="./BOOTCAMP.jpg"
+                alt="Зона Bootcamp — комната для командных тренировок"
+                class="station__img"
+                width="640"
+                height="360"
+                loading="eager"
+                decoding="async"
+              />
+              <div class="station__media-fade"></div>
+              <span class="station__zone">Тренировочная</span>
+            </div>
+            <div class="station__body">
+              <div class="station__index">03</div>
+              <h3 class="station__name">BOOTCAMP</h3>
+              <p class="station__tag">Про-ячейка для тренировок</p>
+              <div class="station__specs">
+                <div class="spec"><span class="spec__key">Видеокарта</span><span class="spec__val">RTX 4090</span></div>
+                <div class="spec"><span class="spec__key">Процессор</span><span class="spec__val">i9-14900K</span></div>
+                <div class="spec"><span class="spec__key">Память</span><span class="spec__val">64 ГБ DDR5</span></div>
+                <div class="spec"><span class="spec__key">Монитор</span><span class="spec__val">Два 360 Гц</span></div>
+                <ul class="station__perks">
+                  <li>Комната для команды</li>
+                  <li>Готово к сессии с коучем</li>
+                  <li>Станция разбора VOD</li>
+                </ul>
+              </div>
+              <span class="station__cta">ПОДРОБНЕЕ</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Консольные залы -->
+        <header class="section-header stations__subhead" data-reveal>
+          <span class="section-eyebrow">CONSOLE ZONE</span>
+          <h3 class="section-title section-title--sm">Залы с приставками</h3>
+        </header>
+
+        <div class="stations" role="list">
+          <!-- CONSOLE BASE -->
+          <article class="station glass" data-station="console-base" role="listitem" tabindex="0">
+            <div class="station__media">
+              <img
+                src="./CONSOLE.jpg"
+                alt="Зал CONSOLE — базовый консольный зал"
+                class="station__img"
+                width="640"
+                height="360"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="station__media-fade"></div>
+              <span class="station__zone">Базовый зал</span>
+            </div>
+            <div class="station__body">
+              <div class="station__index">04</div>
+              <h3 class="station__name">CONSOLE</h3>
+              <p class="station__tag">Базовый консольный зал</p>
+              <div class="station__specs">
+                <div class="spec"><span class="spec__key">Приставки</span><span class="spec__val">PS5 · Xbox Series X</span></div>
+                <div class="spec"><span class="spec__key">Экран</span><span class="spec__val">55″ 4K 120 Гц</span></div>
+                <div class="spec"><span class="spec__key">Звук</span><span class="spec__val">Саундбар</span></div>
+                <div class="spec"><span class="spec__key">Места</span><span class="spec__val">До 4 игроков</span></div>
+                <ul class="station__perks">
+                  <li>Все популярные игры в каталоге</li>
+                  <li>Беспроводные геймпады</li>
+                  <li>Удобные диваны</li>
+                </ul>
+              </div>
+              <span class="station__cta">ПОДРОБНЕЕ</span>
+            </div>
+          </article>
+
+          <!-- CONSOLE VIP -->
+          <article class="station glass station--featured" data-station="console-vip" role="listitem" tabindex="0">
+            <div class="station__media">
+              <img
+                src="./CONSOLE%20VIP.jpg"
+                alt="Зал CONSOLE VIP — приватный консольный зал"
+                class="station__img"
+                width="640"
+                height="360"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="station__media-fade"></div>
+              <span class="station__badge">ХИТ</span>
+              <span class="station__zone">VIP-зал</span>
+            </div>
+            <div class="station__body">
+              <div class="station__index">05</div>
+              <h3 class="station__name">CONSOLE VIP</h3>
+              <p class="station__tag">Приватный зал с бонусами</p>
+              <div class="station__specs">
+                <div class="spec"><span class="spec__key">Приставки</span><span class="spec__val">PS5 Pro · Xbox Series X</span></div>
+                <div class="spec"><span class="spec__key">Экран</span><span class="spec__val">65″ OLED 4K 120 Гц</span></div>
+                <div class="spec"><span class="spec__key">Звук</span><span class="spec__val">Surround 5.1</span></div>
+                <div class="spec"><span class="spec__key">Места</span><span class="spec__val">До 6 игроков</span></div>
+                <ul class="station__perks">
+                  <li>Закрытая комната только для вашей компании</li>
+                  <li>Приоритетный выбор новинок и мультиплеера</li>
+                  <li>Напитки и снэки в подарок</li>
+                  <li>RGB-атмосфера и затемнение под сессию</li>
+                  <li>Быстрый вызов администратора в зал</li>
+                </ul>
+              </div>
+              <span class="station__cta">ПОДРОБНЕЕ</span>
+            </div>
+          </article>
+
+          <!-- CONSOLE ELITE -->
+          <article class="station glass" data-station="console-elite" role="listitem" tabindex="0">
+            <div class="station__media">
+              <img
+                src="./CONSOLE%20ELITE.jpg"
+                alt="Зал CONSOLE ELITE — элитный консольный зал"
+                class="station__img"
+                width="640"
+                height="360"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="station__media-fade"></div>
+              <span class="station__zone">Элитный зал</span>
+            </div>
+            <div class="station__body">
+              <div class="station__index">06</div>
+              <h3 class="station__name">CONSOLE ELITE</h3>
+              <p class="station__tag">Максимум комфорта и вайба</p>
+              <div class="station__specs">
+                <div class="spec"><span class="spec__key">Приставки</span><span class="spec__val">PS5 Pro · Xbox · Switch</span></div>
+                <div class="spec"><span class="spec__key">Экран</span><span class="spec__val">77″ OLED + second screen</span></div>
+                <div class="spec"><span class="spec__key">Звук</span><span class="spec__val">Cinema bar + sub</span></div>
+                <div class="spec"><span class="spec__key">Места</span><span class="spec__val">VIP-ложа до 8</span></div>
+                <ul class="station__perks">
+                  <li>Кальян и премиум-меню в зале</li>
+                  <li>Персональный хостес на всю сессию</li>
+                  <li>Массажные кресла / релакс-зона</li>
+                  <li>Холодильник, миксы и лёгкие закуски</li>
+                  <li>Караоке / party-режим по запросу</li>
+                  <li>Отдельный вход и максимальная приватность</li>
+                </ul>
+              </div>
+              <span class="station__cta">ПОДРОБНЕЕ</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== СОБЫТИЯ ========== -->
+    <section class="screen screen--events" id="events" data-section="events">
+      <div class="section-inner events">
+        <header class="section-header events__header" data-reveal>
+          <span class="section-eyebrow">ДЕМО</span>
+          <h2 class="section-title">Пример расписания событий</h2>
+        </header>
+        <p class="section-note">Даты, названия и призы вымышлены. Регистрация на события не проводится.</p>
+
+        <!-- Фото «События» — главная картинка раздела -->
+        <div class="events__photo-wrap glass is-visible">
+          <img
+            class="events__photo"
+            src="./%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D1%8F.jpg"
+            alt="События VOID Arena: CS2 Championship, Valorant Night, EA FC Cup"
+            width="1280"
+            height="720"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+
+        <ul class="schedule" role="list">
+          <li class="schedule__item" data-reveal tabindex="0">
+            <time class="schedule__date" datetime="2025-08-15">
+              <span class="schedule__day">15</span>
+              <span class="schedule__month">АВГ</span>
+            </time>
+            <div class="schedule__line" aria-hidden="true"></div>
+            <div class="schedule__body">
+              <h3 class="schedule__title">Чемпионат CS2</h3>
+              <p class="schedule__meta">Главная сцена · Призовой фонд открыт</p>
+            </div>
+            <span class="schedule__tag">СКОРО LIVE</span>
+          </li>
+          <li class="schedule__item" data-reveal tabindex="0">
+            <time class="schedule__date" datetime="2025-08-22">
+              <span class="schedule__day">22</span>
+              <span class="schedule__month">АВГ</span>
+            </time>
+            <div class="schedule__line" aria-hidden="true"></div>
+            <div class="schedule__body">
+              <h3 class="schedule__title">Valorant Night</h3>
+              <p class="schedule__meta">Ночной цикл · Открытые квалификации</p>
+            </div>
+            <span class="schedule__tag">РЕГИСТРАЦИЯ</span>
+          </li>
+          <li class="schedule__item" data-reveal tabindex="0">
+            <time class="schedule__date" datetime="2025-08-30">
+              <span class="schedule__day">30</span>
+              <span class="schedule__month">АВГ</span>
+            </time>
+            <div class="schedule__line" aria-hidden="true"></div>
+            <div class="schedule__body">
+              <h3 class="schedule__title">Кубок EA FC</h3>
+              <p class="schedule__meta">Консольная арена · Финал</p>
+            </div>
+            <span class="schedule__tag">КУБОК</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== КОНТАКТЫ ========== -->
+    <section class="screen screen--contact" id="contact" data-section="contact">
+      <div class="section-inner">
+        <header class="section-header" data-reveal>
+          <span class="section-eyebrow">СВЯЗЬ</span>
+          <h2 class="section-title">Демонстрационные контакты</h2>
+        </header>
+
+        <div class="contact">
+          <div class="contact__info" data-reveal>
+            <div class="contact__card glass">
+              <span class="contact__label">Адрес</span>
+              <p class="contact__value">Вымышленный адрес</p>
+              <p class="contact__note">Демонстрационный проект, посетителей не принимает</p>
+            </div>
+            <div class="contact__card glass">
+              <span class="contact__label">Телефон</span>
+              <span class="contact__value">Не используется</span>
+              <p class="contact__note">Телефон не собирается и не обрабатывается</p>
+            </div>
+            <div class="contact__card glass">
+              <span class="contact__label">Email</span>
+              <span class="contact__value">Не используется</span>
+              <p class="contact__note">Демонстрационная организация не принимает обращения</p>
+            </div>
+            <div class="contact__card glass">
+              <span class="contact__label">Соцсети</span>
+              <p class="contact__value">Не используются</p>
+            </div>
+
+            <!-- Карта проезда — последняя карточка в колонке контактов -->
+            <div class="contact__card contact__card--map glass">
+              <span class="contact__label">Как добраться</span>
+              <div class="contact__map contact__map-placeholder">
+                Карта отключена: у демонстрационного проекта нет физического адреса.
+              </div>
+            </div>
+          </div>
+
+          <form class="contact__form glass" id="contact-form" data-reveal novalidate>
+            <h3 class="contact__form-title">Демонстрация формы</h3>
+            <p class="contact__form-sub">Персональные данные не запрашиваются</p>
+
+            <label class="field">
+              <span class="field__label">Сообщение</span>
+              <textarea class="field__input field__textarea" name="message" id="contact-message" rows="4" required placeholder="Введите произвольный тестовый текст"></textarea>
+            </label>
+            <p class="form-privacy-note">Текст никуда не отправляется и не сохраняется.</p>
+
+            <button class="contact__submit" type="submit">
+              <span class="contact__submit-glow"></span>
+              <span class="contact__submit-text">Показать демо</span>
+            </button>
+
+            <p class="contact__form-status" id="contact-status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+
+        <footer class="site-footer" data-reveal>
+          <span>VOID Arena · Демонстрационный проект</span>
+          <span class="site-footer__sep">·</span>
+          <a href="./privacy.html">Политика конфиденциальности</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== TARIFF DETAIL MODAL ========== -->
+  <div
+    class="tariff-modal"
+    id="tariff-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tariff-modal-title"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="tariff-modal__backdrop" data-tariff-close tabindex="-1"></div>
+    <div class="tariff-modal__sheet" role="document">
+      <button
+        type="button"
+        class="tariff-modal__close"
+        data-tariff-close
+        aria-label="Закрыть"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+
+      <div class="tariff-modal__scroll" id="tariff-modal-body">
+        <!-- filled by script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js (локально) → MagicRings → сайт -->
+  <!-- CDN: папки lib/ нет на GitHub Pages -->
+  <script src="./lib/three.min.js"></script>
+  <script src="./magic-rings.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
